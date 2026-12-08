@@ -384,8 +384,6 @@ kbd { font: 800 13px/1 var(--body); border: 1.5px solid var(--ink); border-botto
 #ask-status { font-weight: 800; font-size: 15px; }
 #ask-status.err { color: var(--red); }
 .ask-thanks { display: grid; gap: 6px; }
-.ask-steps { margin: 0; padding-left: 1.4em; display: grid; gap: 6px; }
-.ask-steps li { padding-left: 2px; }
 .ask-spam { margin: 0; padding: 8px 12px; border-left: 4px solid #e0a020; background: rgba(224,160,32,.14); font-weight: 600; }
 .ask-thanks b { font: 400 22px/1.1 var(--display); }
 
@@ -666,7 +664,7 @@ footer { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: 
           </details>
           </div>
         </div></li>
-        <li><p>On first launch, paste the key you received with the game link, for example<br><span class="code">FD-7KQ2-MX9P-4TRW</span><br>then click “Activate”. Asked for a key on this page? Click “Get my key” instead and type your email address (see below). You need to be online this one time. The game opens, and the key stays saved: after that, it works offline.</p></li>
+        <li><p>On first launch, paste the key you received with the game link, for example<br><span class="code">FD-7KQ2-MX9P-4TRW</span><br>then click “Activate”. You need to be online this one time. The game opens, and the key stays saved: after that, it works offline.</p></li>
         <li><p>After that, the game updates itself: when a new version comes out, the menu offers “Update”. No need to download or reinstall anything; your key and your saved games are kept.</p></li>
       </ol>
       <p class="fine">A key is personal: it can be activated on two computers at most (a desktop and a laptop, for example). Beyond that it is refused; if you change computers, ask the person who gave it to you to release it.</p>
@@ -674,21 +672,16 @@ footer { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: 
     </details>
     <div class="ask" id="demander">
       <h3>No key yet?</h3>
-      <p>Keys are handed out one by one. After that, everything happens in the game, with no email to wait for:</p>
-      <ol class="ask-steps">
-        <li>Tell us below in a few words why you would like to try the game, and send the request.</li>
-        <li>Download the game (above) and start it while online.</li>
-        <li>On the activation screen, next to “Asked for a key on the website?”, click “Get my key” and type the same email address. As soon as the team has given you a key (usually within a day), the game receives it and opens by itself. Not given yet? The game checks every minute, and at every launch.</li>
-      </ol>
+      <p>Keys are handed out one by one. Tell us in a few words why you would like to try the game: the team will answer you by email.</p>
       <form id="ask-form" novalidate>
         <label>Why would you like a key?<textarea name="message" rows="4" maxlength="2000" placeholder="For example: I love management games, I work in a factory, a friend told me about it…"></textarea></label>
         <div class="ask-row">
-          <label>Your email address (you will type it again in the game)<input type="email" name="email" maxlength="120" autocomplete="email" inputmode="email"></label>
+          <label>Your email address (to receive the key)<input type="email" name="email" maxlength="120" autocomplete="email" inputmode="email"></label>
           <label>Your name or nickname (optional)<input type="text" name="nom" maxlength="60" autocomplete="nickname"></label>
         </div>
         <label class="ask-trap" aria-hidden="true">Do not fill in<input type="text" name="site_web" tabindex="-1" autocomplete="off"></label>
         <div class="ask-actions"><button type="submit">Send the request</button><span id="ask-status" role="status"></span></div>
-        <p class="fine">Your address is only used to find your request from the game.</p>
+        <p class="fine">Your address is only used to reply to you.</p>
       </form>
     </div>
   </section>
@@ -779,8 +772,8 @@ document.getElementById('ask-form').addEventListener('submit', function (e) {
     }
     var ok = document.createElement('div'), t = document.createElement('b'), p = document.createElement('p');
     ok.className = 'ask-thanks'; t.textContent = "Request sent!";
-    p.textContent = "Request received ({mail}). Now download the game above and start it. On the activation screen, click “Get my key” and type this address: as soon as the team has given your key (usually within a day), the game receives it and opens by itself.".replace('{mail}', mail);
-    var w = document.createElement('p'); w.className = 'ask-spam'; w.textContent = "No email to wait for: everything happens in the game, which checks by itself every minute and at every launch.";
+    p.textContent = "You will get an answer at {mail}. When the key arrives, download the game above and paste it on first launch.".replace('{mail}', mail);
+    var w = document.createElement('p'); w.className = 'ask-spam'; w.textContent = "Please check your spam (junk) folder: our reply often lands there. It comes from factorydirectorgame@gmail.com.";
     ok.appendChild(t); ok.appendChild(p); ok.appendChild(w); f.replaceWith(ok);
   }).catch(function () { b.disabled = false; say("No connection: check the Internet, then try again.", true); });
 });

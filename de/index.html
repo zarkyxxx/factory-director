@@ -384,8 +384,6 @@ kbd { font: 800 13px/1 var(--body); border: 1.5px solid var(--ink); border-botto
 #ask-status { font-weight: 800; font-size: 15px; }
 #ask-status.err { color: var(--red); }
 .ask-thanks { display: grid; gap: 6px; }
-.ask-steps { margin: 0; padding-left: 1.4em; display: grid; gap: 6px; }
-.ask-steps li { padding-left: 2px; }
 .ask-spam { margin: 0; padding: 8px 12px; border-left: 4px solid #e0a020; background: rgba(224,160,32,.14); font-weight: 600; }
 .ask-thanks b { font: 400 22px/1.1 var(--display); }
 
@@ -666,7 +664,7 @@ footer { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: 
           </details>
           </div>
         </div></li>
-        <li><p>Fügen Sie beim ersten Start den Schlüssel ein, den Sie mit dem Link zum Spiel erhalten haben, zum Beispiel<br><span class="code">FD-7KQ2-MX9P-4TRW</span><br>und klicken Sie auf „Aktivieren“. Schlüssel auf dieser Seite angefordert? Klicken Sie stattdessen auf „Meinen Schlüssel holen“ und geben Sie Ihre E-Mail-Adresse ein (siehe unten). Dafür ist dieses eine Mal eine Internetverbindung nötig. Das Spiel öffnet sich, und der Schlüssel bleibt gespeichert: Danach läuft es auch offline.</p></li>
+        <li><p>Fügen Sie beim ersten Start den Schlüssel ein, den Sie mit dem Link zum Spiel erhalten haben, zum Beispiel<br><span class="code">FD-7KQ2-MX9P-4TRW</span><br>und klicken Sie auf „Aktivieren“. Dafür ist dieses eine Mal eine Internetverbindung nötig. Das Spiel öffnet sich, und der Schlüssel bleibt gespeichert: Danach läuft es auch offline.</p></li>
         <li><p>Danach aktualisiert sich das Spiel selbst: Wenn eine neue Version erscheint, bietet das Menü „Aktualisieren“ an. Kein erneutes Herunterladen oder Installieren nötig; Ihr Schlüssel und Ihre Spielstände bleiben erhalten.</p></li>
       </ol>
       <p class="fine">Ein Schlüssel ist persönlich: Er lässt sich auf höchstens zwei Computern aktivieren (zum Beispiel einem Desktop-PC und einem Laptop). Darüber hinaus wird er abgelehnt; wenn Sie den Computer wechseln, bitten Sie die Person, die ihn Ihnen gegeben hat, ihn freizugeben.</p>
@@ -674,21 +672,16 @@ footer { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: 
     </details>
     <div class="ask" id="demander">
       <h3>Noch keinen Schlüssel?</h3>
-      <p>Schlüssel werden einzeln vergeben. Danach läuft alles im Spiel, ohne auf eine E-Mail zu warten:</p>
-      <ol class="ask-steps">
-        <li>Schreiben Sie unten in ein paar Worten, warum Sie das Spiel ausprobieren möchten, und senden Sie die Anfrage.</li>
-        <li>Laden Sie das Spiel (oben) herunter und starten Sie es mit Internetverbindung.</li>
-        <li>Klicken Sie auf dem Aktivierungsbildschirm bei „Schlüssel auf der Website angefordert?“ auf „Meinen Schlüssel holen“ und geben Sie dieselbe E-Mail-Adresse ein. Sobald das Team Ihnen einen Schlüssel gegeben hat (meist innerhalb eines Tages), empfängt ihn das Spiel und öffnet sich von selbst. Noch nicht vergeben? Das Spiel prüft selbst jede Minute und bei jedem Start.</li>
-      </ol>
+      <p>Schlüssel werden einzeln vergeben. Schreiben Sie in ein paar Worten, warum Sie das Spiel ausprobieren möchten: Das Team antwortet Ihnen per E-Mail.</p>
       <form id="ask-form" novalidate>
         <label>Warum möchten Sie einen Schlüssel?<textarea name="message" rows="4" maxlength="2000" placeholder="Zum Beispiel: Ich mag Managementspiele, ich arbeite in einer Fabrik, ein Freund hat mir davon erzählt …"></textarea></label>
         <div class="ask-row">
-          <label>Ihre E-Mail-Adresse (Sie geben sie im Spiel erneut ein)<input type="email" name="email" maxlength="120" autocomplete="email" inputmode="email"></label>
+          <label>Ihre E-Mail-Adresse (für den Schlüssel)<input type="email" name="email" maxlength="120" autocomplete="email" inputmode="email"></label>
           <label>Ihr Name oder Spitzname (freiwillig)<input type="text" name="nom" maxlength="60" autocomplete="nickname"></label>
         </div>
         <label class="ask-trap" aria-hidden="true">Nicht ausfüllen<input type="text" name="site_web" tabindex="-1" autocomplete="off"></label>
         <div class="ask-actions"><button type="submit">Anfrage senden</button><span id="ask-status" role="status"></span></div>
-        <p class="fine">Ihre Adresse dient nur dazu, Ihre Anfrage vom Spiel aus zu finden.</p>
+        <p class="fine">Ihre Adresse dient nur dazu, Ihnen zu antworten.</p>
       </form>
     </div>
   </section>
@@ -779,8 +772,8 @@ document.getElementById('ask-form').addEventListener('submit', function (e) {
     }
     var ok = document.createElement('div'), t = document.createElement('b'), p = document.createElement('p');
     ok.className = 'ask-thanks'; t.textContent = "Anfrage gesendet!";
-    p.textContent = "Anfrage erhalten ({mail}). Laden Sie jetzt das Spiel oben herunter und starten Sie es. Klicken Sie auf dem Aktivierungsbildschirm auf „Meinen Schlüssel holen“ und geben Sie diese Adresse ein: Sobald das Team Ihren Schlüssel vergeben hat (meist innerhalb eines Tages), empfängt ihn das Spiel und öffnet sich von selbst.".replace('{mail}', mail);
-    var w = document.createElement('p'); w.className = 'ask-spam'; w.textContent = "Keine E-Mail abzuwarten: Alles läuft im Spiel, das selbst jede Minute und bei jedem Start prüft.";
+    p.textContent = "Sie erhalten eine Antwort an {mail}. Wenn der Schlüssel da ist, laden Sie das Spiel oben herunter und fügen Sie ihn beim ersten Start ein.".replace('{mail}', mail);
+    var w = document.createElement('p'); w.className = 'ask-spam'; w.textContent = "Bitte prüfen Sie auch Ihren Spam-Ordner: Unsere Antwort landet oft dort. Sie kommt von factorydirectorgame@gmail.com.";
     ok.appendChild(t); ok.appendChild(p); ok.appendChild(w); f.replaceWith(ok);
   }).catch(function () { b.disabled = false; say("Keine Verbindung: Prüfen Sie das Internet und versuchen Sie es erneut.", true); });
 });

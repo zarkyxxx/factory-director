@@ -384,8 +384,6 @@ kbd { font: 800 13px/1 var(--body); border: 1.5px solid var(--ink); border-botto
 #ask-status { font-weight: 800; font-size: 15px; }
 #ask-status.err { color: var(--red); }
 .ask-thanks { display: grid; gap: 6px; }
-.ask-steps { margin: 0; padding-left: 1.4em; display: grid; gap: 6px; }
-.ask-steps li { padding-left: 2px; }
 .ask-spam { margin: 0; padding: 8px 12px; border-left: 4px solid #e0a020; background: rgba(224,160,32,.14); font-weight: 600; }
 .ask-thanks b { font: 400 22px/1.1 var(--display); }
 
@@ -666,7 +664,7 @@ footer { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: 
           </details>
           </div>
         </div></li>
-        <li><p>Au premier lancement, collez la clé reçue avec le lien du jeu, par exemple<br><span class="code">FD-7KQ2-MX9P-4TRW</span><br>puis cliquez sur « Activer ». Vous avez demandé une clé sur cette page ? Cliquez plutôt sur « Recevoir ma clé » et tapez votre adresse e-mail (voir plus bas). Il faut être connecté à Internet cette fois-ci. Le jeu s'ouvre, et la clé reste enregistrée : ensuite, il marche hors ligne.</p></li>
+        <li><p>Au premier lancement, collez la clé reçue avec le lien du jeu, par exemple<br><span class="code">FD-7KQ2-MX9P-4TRW</span><br>puis cliquez sur « Activer ». Il faut être connecté à Internet cette fois-ci. Le jeu s'ouvre, et la clé reste enregistrée : ensuite, il marche hors ligne.</p></li>
         <li><p>Ensuite, le jeu se met à jour tout seul : quand une nouvelle version sort, le menu propose « Mettre à jour ». Pas besoin de retélécharger ni de réinstaller ; votre clé et vos parties sont gardées.</p></li>
       </ol>
       <p class="fine">Une clé est personnelle : elle s'active sur deux ordinateurs au plus (un fixe et un portable, par exemple). Au-delà, elle est refusée ; si vous changez d'ordinateur, demandez à la personne qui vous l'a donnée de la libérer.</p>
@@ -674,21 +672,16 @@ footer { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: 
     </details>
     <div class="ask" id="demander">
       <h3>Pas encore de clé ?</h3>
-      <p>Les clés sont données une par une. Ensuite, tout se passe dans le jeu, sans e-mail à attendre :</p>
-      <ol class="ask-steps">
-        <li>Dites ci-dessous en quelques mots pourquoi vous aimeriez essayer le jeu, et envoyez la demande.</li>
-        <li>Téléchargez le jeu (plus haut) et lancez-le, connecté à Internet.</li>
-        <li>Sur l'écran d'activation, à « Clé demandée sur le site ? », cliquez sur « Recevoir ma clé » et tapez la même adresse e-mail. Dès que l'équipe vous a donné une clé (en général dans la journée), le jeu la reçoit et s'ouvre tout seul. Pas encore donnée ? Le jeu vérifie lui-même chaque minute, et à chaque lancement.</li>
-      </ol>
+      <p>Les clés sont données une par une. Dites en quelques mots pourquoi vous aimeriez essayer le jeu : l'équipe vous répondra par e-mail.</p>
       <form id="ask-form" novalidate>
         <label>Pourquoi voulez-vous une clé ?<textarea name="message" rows="4" maxlength="2000" placeholder="Par exemple : j'aime les jeux de gestion, je travaille en usine, un ami m'en a parlé…"></textarea></label>
         <div class="ask-row">
-          <label>Votre adresse e-mail (vous la retaperez dans le jeu)<input type="email" name="email" maxlength="120" autocomplete="email" inputmode="email"></label>
+          <label>Votre adresse e-mail (pour recevoir la clé)<input type="email" name="email" maxlength="120" autocomplete="email" inputmode="email"></label>
           <label>Votre nom ou pseudo (facultatif)<input type="text" name="nom" maxlength="60" autocomplete="nickname"></label>
         </div>
         <label class="ask-trap" aria-hidden="true">Ne pas remplir<input type="text" name="site_web" tabindex="-1" autocomplete="off"></label>
         <div class="ask-actions"><button type="submit">Envoyer la demande</button><span id="ask-status" role="status"></span></div>
-        <p class="fine">Votre adresse sert seulement à retrouver votre demande depuis le jeu.</p>
+        <p class="fine">Votre adresse ne sert qu'à vous répondre.</p>
       </form>
     </div>
   </section>
@@ -779,8 +772,8 @@ document.getElementById('ask-form').addEventListener('submit', function (e) {
     }
     var ok = document.createElement('div'), t = document.createElement('b'), p = document.createElement('p');
     ok.className = 'ask-thanks'; t.textContent = "Demande envoyée !";
-    p.textContent = "Demande bien reçue ({mail}). Téléchargez maintenant le jeu plus haut et lancez-le. Sur l’écran d’activation, cliquez sur « Recevoir ma clé » et tapez cette adresse : dès que l’équipe a donné votre clé (en général dans la journée), le jeu la reçoit et s’ouvre tout seul.".replace('{mail}', mail);
-    var w = document.createElement('p'); w.className = 'ask-spam'; w.textContent = "Pas d’e-mail à attendre : tout se passe dans le jeu, qui vérifie lui-même chaque minute et à chaque lancement.";
+    p.textContent = "Vous recevrez une réponse à {mail}. Quand la clé arrive, téléchargez le jeu plus haut et collez-la au premier lancement.".replace('{mail}', mail);
+    var w = document.createElement('p'); w.className = 'ask-spam'; w.textContent = "Pensez à vérifier vos courriers indésirables (spam) : notre réponse y arrive souvent. Elle vient de factorydirectorgame@gmail.com.";
     ok.appendChild(t); ok.appendChild(p); ok.appendChild(w); f.replaceWith(ok);
   }).catch(function () { b.disabled = false; say("Pas de connexion : vérifiez Internet, puis réessayez.", true); });
 });
