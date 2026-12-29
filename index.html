@@ -138,6 +138,17 @@ section { scroll-margin-top: 20px; }
   line-height: 1.5;
 }
 .ctas { display: flex; flex-wrap: wrap; gap: 12px 14px; }
+/* les deux dernières usines, épinglées à côté du titre (sous la vidéo sur un écran étroit) */
+.news { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.new-plant { position: relative; display: grid; overflow: hidden; color: var(--ink); text-decoration: none; }
+.new-plant:nth-child(1) { transform: rotate(-1.2deg); }
+.new-plant:nth-child(2) { transform: rotate(1.2deg); }
+.new-plant:hover { transform: translateY(-3px); }
+.new-plant img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-bottom: 3px solid var(--ink); }
+.new-plant .tag { position: absolute; top: 8px; left: 8px; }
+.new-name { padding: 8px 12px 9px; font: 400 18px/1.1 var(--display); }
+.new-name small { display: block; margin-bottom: 3px; font: 900 11px/1.1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--teal); }
+.plant { scroll-margin-top: 20px; }
 .facts { margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 8px; }
 .facts li { list-style: none; font: 800 14px/1 var(--body); padding: 7px 10px 6px; border: 2px solid var(--ink-2); border-radius: 999px; color: var(--ink-2); background: rgba(255, 249, 238, .55); }
 .screen { padding: 10px; display: grid; gap: 10px; margin: 0; min-width: 0; scroll-margin-top: 24px; }
@@ -397,7 +408,8 @@ footer { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: 
 
 @media (min-width: 961px) {
   .hero { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 36px; row-gap: 30px; align-items: center; }
-  .brand { grid-column: 1 / -1; }
+  .brand { grid-column: 1 / -1; grid-row: 1; }
+  .news { grid-column: 1 / -1; grid-row: 1; justify-self: end; align-self: end; width: min(42%, 470px); }
 }
 @media (max-width: 960px) {
   .loop, .chain { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -445,7 +457,7 @@ footer { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: 
   .guide > summary small { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .brand, .shot, .brand-words .tag, .board .reel { transform: none !important; }
+  .brand, .shot, .brand-words .tag, .board .reel, .new-plant { transform: none !important; }
   #mac:target { animation: none; }
 }
 </style>
@@ -479,6 +491,10 @@ footer { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: 
       <video id="video" controls playsinline preload="none" poster="media/affiche.jpg" src="media/presentation-1080p.mp4"></video>
       <figcaption class="screen-foot"><span>Vidéo de présentation · 1 min 52 · 1080p · images du jeu</span><a href="#tester">Tester le jeu ↓</a></figcaption>
     </figure>
+    <nav class="news" aria-label="Nouvelles usines">
+      <a class="new-plant sheet" href="#usine7"><img src="media/usine7.jpg" width="960" height="540" alt=""><span class="tag">Nouveau</span><span class="new-name"><small>Usine 7</small>Fauvel Technologies</span></a>
+      <a class="new-plant sheet" href="#usine8"><img src="media/usine8.jpg" width="960" height="540" alt=""><span class="tag">Nouveau</span><span class="new-name"><small>Usine 8</small>Valmont</span></a>
+    </nav>
   </header>
 
   <section aria-labelledby="semaine-titre">
@@ -618,8 +634,8 @@ footer { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: 
       <article class="plant sheet"><img src="media/usine4.jpg" width="960" height="540" alt="Le centre de référence : le carrousel des vélos électriques" loading="lazy"><div><span class="num">Usine 4 · Centre de référence</span><h3>Ne pas croire le tableau de bord</h3><p>La vitrine du Groupe. Les batteries arrivent avec trois semaines de délai, le tableau dit « conforme » quand l'atelier dit autre chose, et le client vient auditer.</p></div></article>
       <article class="plant sheet"><img src="media/usine5.jpg" width="960" height="540" alt="L'atelier de reconditionnement" loading="lazy"><div><span class="num">Usine 5 · Reconditionnement</span><h3>Remettre de l'ordre dans l'usé</h3><p>Des vélos usagés qui arrivent dans tous les états, sans étiquette. On croit manquer de bras ; il faut trier, préparer des kits, poser un référentiel.</p></div></article>
       <article class="plant sheet"><img src="media/usine6.jpg" width="960" height="540" alt="Les Terrasses : rayonnages de vélos finis et chariot élévateur" loading="lazy"><div><span class="num">Usine 6 · Les Terrasses</span><h3>Tenir une demande qui ne tient pas en place</h3><p>Des vélos cargo sur mesure, des urgences qui pleuvent, chaque service qui accuse le voisin. Planning réactif ou lissé, un stock qui immobilise la trésorerie. Puis le siège.</p></div></article>
-      <article class="plant sheet"><img src="media/usine7.jpg" width="960" height="540" alt="Fauvel Technologies : la cellule de soudage laser et ses robots" loading="lazy"><div><span class="num">Usine 7 · Fauvel Technologies</span><h3>Réussir la montée en cadence</h3><p>L'atelier qui fabrique les cadres du Groupe. Une ligne venue d'une autre usine, avec presse, cellule de soudage laser, four et contrôle 3D. Sur le papier, elle va vite. En vrai, 140 cadres sont en retard, et le Groupe vient réceptionner la ligne dans huit semaines.</p></div></article>
-      <article class="plant sheet"><img src="media/usine8.jpg" width="960" height="540" alt="Valmont : la salle des projets et son tableau, tout en vert" loading="lazy"><div><span class="num">Usine 8 · Valmont</span><h3>Tout est au vert. Vraiment ?</h3><p>L'usine mère, de septembre à décembre. Rendement, rebut, stock, projets : tous les écrans sont au vert, et la directrice financière a promis une année record. À vous d'aller vérifier dans l'atelier, avant l'inventaire devant le commissaire aux comptes.</p></div></article>
+      <article class="plant sheet" id="usine7"><img src="media/usine7.jpg" width="960" height="540" alt="Fauvel Technologies : la cellule de soudage laser et ses robots" loading="lazy"><div><span class="num">Usine 7 · Fauvel Technologies</span><h3>Réussir la montée en cadence</h3><p>L'atelier qui fabrique les cadres du Groupe. Une ligne venue d'une autre usine, avec presse, cellule de soudage laser, four et contrôle 3D. Sur le papier, elle va vite. En vrai, 140 cadres sont en retard, et le Groupe vient réceptionner la ligne dans huit semaines.</p></div></article>
+      <article class="plant sheet" id="usine8"><img src="media/usine8.jpg" width="960" height="540" alt="Valmont : la salle des projets et son tableau, tout en vert" loading="lazy"><div><span class="num">Usine 8 · Valmont</span><h3>Tout est au vert. Vraiment ?</h3><p>L'usine mère, de septembre à décembre. Rendement, rebut, stock, projets : tous les écrans sont au vert, et la directrice financière a promis une année record. À vous d'aller vérifier dans l'atelier, avant l'inventaire devant le commissaire aux comptes.</p></div></article>
     </div>
   </section>
 
