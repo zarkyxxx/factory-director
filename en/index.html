@@ -21,7 +21,7 @@
 html { padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px); }
 /* Mise en page : un tableau d'atelier. Des fiches de papier épinglées, bord d'encre épais en bas, le titre du jeu tel
    qu'au menu. Le fil de la page : la vidéo, la boucle d'une semaine, le flux, les grands moments (panneau de liège),
-   les conséquences, les six usines, puis la version de test. */
+   les conséquences, les huit usines, puis la version de test. */
 :root {
   --paper: #fff9ee;
   --paper-2: #f4ecdd;
@@ -268,7 +268,7 @@ section { scroll-margin-top: 20px; }
 .thread-list li { list-style: none; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: start; background: var(--paper); border: 2px solid var(--ink); border-radius: 10px; padding: 11px 14px; font-size: 15.5px; }
 .thread-list li::before { content: "↪"; font: 900 18px/1.3 var(--body); color: var(--orange); }
 
-/* ---- 6. les six usines */
+/* ---- 6. les huit usines */
 .rail { margin: 0 0 22px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 6px; align-items: center; }
 .rail li { list-style: none; display: flex; align-items: center; gap: 6px; font: 800 14px/1 var(--body); }
 .rail li:not(:last-child)::after { content: "→"; color: var(--orange); font-weight: 900; margin-left: 2px; }
@@ -279,6 +279,12 @@ section { scroll-margin-top: 20px; }
 .board .reel { transform: rotate(-.4deg); }
 video.clip { background: var(--ink); }
 .plants { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+/* huit usines : deux rangées de trois, puis les deux dernières, plus grandes */
+@media (min-width: 961px) {
+  .plants { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .plant { grid-column: span 2; }
+  .plant:nth-child(n+7) { grid-column: span 3; }
+}
 .plant { overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
 .plant img { width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-bottom: 3px solid var(--ink); }
 .plant div { padding: 14px 16px 18px; display: grid; gap: 7px; align-content: start; }
@@ -464,7 +470,7 @@ footer { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: 
       </div>
       <ul class="facts" aria-label="At a glance">
         <li>Management game</li>
-        <li>6 factories</li>
+        <li>8 factories</li>
         <li>Windows and Mac</li>
         <li>Français · English · Deutsch</li>
       </ul>
@@ -598,13 +604,13 @@ footer { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: 
   <section aria-labelledby="usines-titre">
     <div class="section-head">
       <span class="tag tag--ink">Progression</span>
-      <h2 id="usines-titre">Six factories, six challenges</h2>
+      <h2 id="usines-titre">Eight factories, eight challenges</h2>
       <p>Each promotion sends you to a bigger factory, with a different kind of problem: what worked before is no longer enough. You bring a few trusted people with you.</p>
     </div>
-    <ol class="rail" aria-label="The six factories in order">
-      <li><b>1</b>The workshop</li><li><b>2</b>Regional</li><li><b>3</b>National</li><li><b>4</b>Lead centre</li><li><b>5</b>Refurbishment</li><li><b>6</b>The Terraces</li>
+    <ol class="rail" aria-label="The eight factories in order">
+      <li><b>1</b>The workshop</li><li><b>2</b>Regional</li><li><b>3</b>National</li><li><b>4</b>Lead centre</li><li><b>5</b>Refurbishment</li><li><b>6</b>The Terraces</li><li><b>7</b>Fauvel Technologies</li><li><b>8</b>Valmont</li>
     </ol>
-    <figure class="reel sheet"><video class="clip" muted loop playsinline preload="none" poster="../media/clip-usines.jpg" src="../media/clip-usines.mp4" aria-label="The six factories one after another, from the workshop to the Terraces"></video><figcaption>The six factories, from the workshop to the Terraces.</figcaption></figure>
+    <figure class="reel sheet"><video class="clip" muted loop playsinline preload="none" poster="../media/clip-usines.jpg" src="../media/clip-usines.mp4" aria-label="The first six factories one after another, from the workshop to the Terraces"></video><figcaption>The first six factories, from the workshop to the Terraces.</figcaption></figure>
     <div class="plants">
       <article class="plant sheet"><img src="../media/usine1.jpg" width="960" height="540" alt="The workshop: repair benches and bikes on stands" loading="lazy"><div><span class="num">Factory 1 · The workshop</span><h3>Find what really holds things up</h3><p>A small workshop that delivers late. A rumour is waiting for you on arrival: follow it, or go and check?</p></div></article>
       <article class="plant sheet"><img src="../media/usine2.jpg" width="960" height="540" alt="The regional factory: the row of welding stations" loading="lazy"><div><span class="num">Factory 2 · Regional</span><h3>Make it work with the people you have</h3><p>An assembly line, day-to-day absences, certified welders. Stand-ins and mentoring, then the bike show to fill the order book.</p></div></article>
@@ -612,6 +618,8 @@ footer { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: 
       <article class="plant sheet"><img src="../media/usine4.jpg" width="960" height="540" alt="The lead centre: the e-bike carousel" loading="lazy"><div><span class="num">Factory 4 · Lead centre</span><h3>Don't trust the dashboard</h3><p>The Group's showcase. Batteries arrive with a three-week lead time, the dashboard says “compliant” while the shop floor says otherwise, and the customer comes to audit.</p></div></article>
       <article class="plant sheet"><img src="../media/usine5.jpg" width="960" height="540" alt="The refurbishment workshop" loading="lazy"><div><span class="num">Factory 5 · Refurbishment</span><h3>Bring order to used bikes</h3><p>Used bikes arriving in every condition, without labels. It looks like a lack of hands; you need to sort them, prepare kits, set a reference.</p></div></article>
       <article class="plant sheet"><img src="../media/usine6.jpg" width="960" height="540" alt="The Terraces: racks of finished bikes and a forklift" loading="lazy"><div><span class="num">Factory 6 · The Terraces</span><h3>Handle a demand that won't keep still</h3><p>Made-to-measure cargo bikes, rush orders raining down, every department blaming the next. A reactive or a levelled schedule, a stock that ties up cash. Then headquarters.</p></div></article>
+      <article class="plant sheet"><img src="../media/usine7.jpg" width="960" height="540" alt="Fauvel Technologies: the laser welding cell and its robots" loading="lazy"><div><span class="num">Factory 7 · Fauvel Technologies</span><h3>Get the ramp-up right</h3><p>The shop that makes the Group's frames. A line brought in from another plant, with a press, a laser welding cell, an oven and 3D inspection. On paper, it is fast. In reality, 140 frames are late, and the Group is coming to sign off the line in eight weeks.</p></div></article>
+      <article class="plant sheet"><img src="../media/usine8-en.jpg" width="960" height="540" alt="Valmont: the project room and its board, all green" loading="lazy"><div><span class="num">Factory 8 · Valmont</span><h3>Everything is green. Really?</h3><p>The parent plant, from September to December. Efficiency, scrap, stock, projects: every screen is green, and the CFO has promised a record year. It's up to you to go and check on the shop floor, before the stocktake in front of the auditor.</p></div></article>
     </div>
   </section>
 

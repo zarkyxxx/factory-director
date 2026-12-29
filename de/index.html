@@ -21,7 +21,7 @@
 html { padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px); }
 /* Mise en page : un tableau d'atelier. Des fiches de papier épinglées, bord d'encre épais en bas, le titre du jeu tel
    qu'au menu. Le fil de la page : la vidéo, la boucle d'une semaine, le flux, les grands moments (panneau de liège),
-   les conséquences, les six usines, puis la version de test. */
+   les conséquences, les huit usines, puis la version de test. */
 :root {
   --paper: #fff9ee;
   --paper-2: #f4ecdd;
@@ -268,7 +268,7 @@ section { scroll-margin-top: 20px; }
 .thread-list li { list-style: none; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: start; background: var(--paper); border: 2px solid var(--ink); border-radius: 10px; padding: 11px 14px; font-size: 15.5px; }
 .thread-list li::before { content: "↪"; font: 900 18px/1.3 var(--body); color: var(--orange); }
 
-/* ---- 6. les six usines */
+/* ---- 6. les huit usines */
 .rail { margin: 0 0 22px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 6px; align-items: center; }
 .rail li { list-style: none; display: flex; align-items: center; gap: 6px; font: 800 14px/1 var(--body); }
 .rail li:not(:last-child)::after { content: "→"; color: var(--orange); font-weight: 900; margin-left: 2px; }
@@ -279,6 +279,12 @@ section { scroll-margin-top: 20px; }
 .board .reel { transform: rotate(-.4deg); }
 video.clip { background: var(--ink); }
 .plants { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+/* huit usines : deux rangées de trois, puis les deux dernières, plus grandes */
+@media (min-width: 961px) {
+  .plants { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .plant { grid-column: span 2; }
+  .plant:nth-child(n+7) { grid-column: span 3; }
+}
 .plant { overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
 .plant img { width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-bottom: 3px solid var(--ink); }
 .plant div { padding: 14px 16px 18px; display: grid; gap: 7px; align-content: start; }
@@ -464,7 +470,7 @@ footer { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: 
       </div>
       <ul class="facts" aria-label="Auf einen Blick">
         <li>Managementspiel</li>
-        <li>6 Werke</li>
+        <li>8 Werke</li>
         <li>Windows und Mac</li>
         <li>Français · English · Deutsch</li>
       </ul>
@@ -598,13 +604,13 @@ footer { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: 
   <section aria-labelledby="usines-titre">
     <div class="section-head">
       <span class="tag tag--ink">Der Aufstieg</span>
-      <h2 id="usines-titre">Sechs Werke, sechs Herausforderungen</h2>
+      <h2 id="usines-titre">Acht Werke, acht Herausforderungen</h2>
       <p>Jede Beförderung führt Sie in ein größeres Werk, mit einem Problem anderer Art: Was vorher funktionierte, reicht nicht mehr. Sie nehmen ein paar Vertrauenspersonen mit.</p>
     </div>
-    <ol class="rail" aria-label="Die sechs Werke der Reihe nach">
-      <li><b>1</b>Die Werkstatt</li><li><b>2</b>Regionalwerk</li><li><b>3</b>Nationales Werk</li><li><b>4</b>Vorzeigezentrum</li><li><b>5</b>Aufbereitung</li><li><b>6</b>Die Terrassen</li>
+    <ol class="rail" aria-label="Die acht Werke der Reihe nach">
+      <li><b>1</b>Die Werkstatt</li><li><b>2</b>Regionalwerk</li><li><b>3</b>Nationales Werk</li><li><b>4</b>Vorzeigezentrum</li><li><b>5</b>Aufbereitung</li><li><b>6</b>Die Terrassen</li><li><b>7</b>Fauvel Technologies</li><li><b>8</b>Valmont</li>
     </ol>
-    <figure class="reel sheet"><video class="clip" muted loop playsinline preload="none" poster="../media/clip-usines.jpg" src="../media/clip-usines.mp4" aria-label="Die sechs Werke nacheinander, von der Werkstatt bis zu den Terrassen"></video><figcaption>Die sechs Werke, von der Werkstatt bis zu den Terrassen.</figcaption></figure>
+    <figure class="reel sheet"><video class="clip" muted loop playsinline preload="none" poster="../media/clip-usines.jpg" src="../media/clip-usines.mp4" aria-label="Die ersten sechs Werke nacheinander, von der Werkstatt bis zu den Terrassen"></video><figcaption>Die ersten sechs Werke, von der Werkstatt bis zu den Terrassen.</figcaption></figure>
     <div class="plants">
       <article class="plant sheet"><img src="../media/usine1.jpg" width="960" height="540" alt="Die Werkstatt: Reparaturtische und Räder in Montageständern" loading="lazy"><div><span class="num">Werk 1 · Die Werkstatt</span><h3>Finden, was wirklich bremst</h3><p>Eine kleine Werkstatt, die zu spät liefert. Bei Ihrer Ankunft wartet schon ein Gerücht: ihm folgen oder nachprüfen?</p></div></article>
       <article class="plant sheet"><img src="../media/usine2.jpg" width="960" height="540" alt="Das Regionalwerk: die Reihe der Schweißplätze" loading="lazy"><div><span class="num">Werk 2 · Regionalwerk</span><h3>Mit den Leuten auskommen, die man hat</h3><p>Eine Montagelinie, Abwesenheiten von Tag zu Tag, zertifizierte Schweißfachkräfte. Vertretungen und Einarbeitung, dann die Fahrradmesse, um das Auftragsbuch zu füllen.</p></div></article>
@@ -612,6 +618,8 @@ footer { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: 
       <article class="plant sheet"><img src="../media/usine4.jpg" width="960" height="540" alt="Das Vorzeigezentrum: das Karussell der E-Bikes" loading="lazy"><div><span class="num">Werk 4 · Vorzeigezentrum</span><h3>Dem Dashboard nicht trauen</h3><p>Das Aushängeschild des Konzerns. Die Akkus kommen mit drei Wochen Lieferzeit, das Dashboard sagt „konform“, während die Werkstatt etwas anderes sagt, und der Kunde kommt zum Audit.</p></div></article>
       <article class="plant sheet"><img src="../media/usine5.jpg" width="960" height="540" alt="Die Aufbereitungswerkstatt" loading="lazy"><div><span class="num">Werk 5 · Aufbereitung</span><h3>Ordnung ins Gebrauchte bringen</h3><p>Gebrauchte Räder in jedem Zustand, ohne Etikett. Es sieht nach fehlenden Händen aus; man muss sortieren, Kits vorbereiten, einen Standard festlegen.</p></div></article>
       <article class="plant sheet"><img src="../media/usine6.jpg" width="960" height="540" alt="Die Terrassen: Regale mit fertigen Rädern und ein Gabelstapler" loading="lazy"><div><span class="num">Werk 6 · Die Terrassen</span><h3>Eine Nachfrage, die nicht stillhält</h3><p>Lastenräder nach Maß, Eilaufträge am laufenden Band, jede Abteilung beschuldigt die nächste. Reaktive oder geglättete Planung, ein Bestand, der Geld bindet. Dann die Konzernzentrale.</p></div></article>
+      <article class="plant sheet"><img src="../media/usine7.jpg" width="960" height="540" alt="Fauvel Technologies: die Laserschweißzelle und ihre Roboter" loading="lazy"><div><span class="num">Werk 7 · Fauvel Technologies</span><h3>Den Hochlauf schaffen</h3><p>Die Werkstatt, die die Rahmen des Konzerns fertigt. Eine Linie aus einem anderen Werk, mit Presse, Laserschweißzelle, Ofen und 3D-Prüfung. Auf dem Papier ist sie schnell. In Wirklichkeit sind 140 Rahmen verspätet, und der Konzern kommt in acht Wochen zur Abnahme der Linie.</p></div></article>
+      <article class="plant sheet"><img src="../media/usine8-de.jpg" width="960" height="540" alt="Valmont: der Projektraum und seine Tafel, alles grün" loading="lazy"><div><span class="num">Werk 8 · Valmont</span><h3>Alles im grünen Bereich. Wirklich?</h3><p>Das Stammwerk, von September bis Dezember. Effizienz, Ausschuss, Bestand, Projekte: Alle Bildschirme sind grün, und die Finanzdirektorin hat ein Rekordjahr versprochen. Sehen Sie selbst in der Werkstatt nach, bevor die Inventur vor dem Wirtschaftsprüfer beginnt.</p></div></article>
     </div>
   </section>
 
