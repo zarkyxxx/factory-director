@@ -690,6 +690,7 @@ footer { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: 
     <span>Factory Director: Beyond the Bottleneck · private Testversion</span>
     <span>Musik im Video: „Scaling Up“ von Ruskerdax (CC0)</span>
     <span>Schriften: Lilita One und Nunito (OFL)</span>
+    <span>Diese Seite zählt Besuche und Klicks, ohne Cookies und ohne herausfinden zu wollen, wer Sie sind</span>
   </footer>
 </main>
 
@@ -770,6 +771,7 @@ document.getElementById('ask-form').addEventListener('submit', function (e) {
         : "Die Anfrage konnte nicht empfangen werden. Versuchen Sie es gleich noch einmal.", true);
       return;
     }
+    if (window.compter) window.compter('demande');
     var ok = document.createElement('div'), t = document.createElement('b'), p = document.createElement('p');
     ok.className = 'ask-thanks'; t.textContent = "Anfrage gesendet!";
     p.textContent = "Sie erhalten eine Antwort an {mail}. Wenn der Schlüssel da ist, laden Sie das Spiel oben herunter und fügen Sie ihn beim ersten Start ein.".replace('{mail}', mail);
@@ -777,6 +779,35 @@ document.getElementById('ask-form').addEventListener('submit', function (e) {
     ok.appendChild(t); ok.appendChild(p); ok.appendChild(w); f.replaceWith(ok);
   }).catch(function () { b.disabled = false; say("Keine Verbindung: Prüfen Sie das Internet und versuchen Sie es erneut.", true); });
 });
+</script>
+<script>
+(function () {
+  if (location.hostname !== 'zarkyxxx.github.io' || navigator.webdriver) return;
+  var hote = '', choix = new URLSearchParams(location.search).get('de');
+  try { hote = new URL(document.referrer).hostname; } catch (e) {}
+  var interne = hote === location.hostname && document.referrer.indexOf('/factory-director') > 0;
+  var de = ['linkedin', 'recherche', 'direct', 'autre'].indexOf(choix) >= 0 ? choix
+    : /linkedin\.|lnkd\.in$/.test(hote) || /LinkedInApp/i.test(navigator.userAgent) ? 'linkedin'
+    : !hote || interne || /^(mail|outlook)\./.test(hote) ? 'direct'
+    : /(^|\.)(google|bing|duckduckgo|qwant|ecosia|yahoo)\./.test(hote) ? 'recherche' : 'autre';
+  var adresse = fetch('../activation.txt').then(function (r) { return r.ok ? r.text() : Promise.reject(); });
+  adresse.catch(function () {});
+  window.compter = function (quoi) {
+    adresse.then(function (url) {
+      url = url.trim();
+      if (url.indexOf('https://') === 0) return fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true, body: new URLSearchParams({ action: 'visite', quoi: quoi, de: de }) });
+    }).catch(function () {});
+  };
+  var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  if (!interne && !(nav && nav.type !== 'navigate')) window.compter('visite');
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    if (/FactoryDirector-Windows\.zip/.test(a.href)) window.compter('windows');
+    else if (/FactoryDirector-Mac\.zip/.test(a.href)) window.compter('mac');
+    else if (a.host === location.host && a.pathname !== location.pathname && a.pathname.indexOf('/factory-director') === 0) a.search = '?de=' + de;
+  });
+})();
 </script>
 </body>
 </html>

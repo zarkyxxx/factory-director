@@ -690,6 +690,7 @@ footer { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: 
     <span>Factory Director: Beyond the Bottleneck · private test version</span>
     <span>Video music: “Scaling Up” by Ruskerdax (CC0)</span>
     <span>Fonts: Lilita One and Nunito (OFL)</span>
+    <span>This site counts its visits and clicks, without cookies and without trying to find out who you are</span>
   </footer>
 </main>
 
@@ -770,6 +771,7 @@ document.getElementById('ask-form').addEventListener('submit', function (e) {
         : "The request could not be received. Try again in a moment.", true);
       return;
     }
+    if (window.compter) window.compter('demande');
     var ok = document.createElement('div'), t = document.createElement('b'), p = document.createElement('p');
     ok.className = 'ask-thanks'; t.textContent = "Request sent!";
     p.textContent = "You will get an answer at {mail}. When the key arrives, download the game above and paste it on first launch.".replace('{mail}', mail);
@@ -777,6 +779,35 @@ document.getElementById('ask-form').addEventListener('submit', function (e) {
     ok.appendChild(t); ok.appendChild(p); ok.appendChild(w); f.replaceWith(ok);
   }).catch(function () { b.disabled = false; say("No connection: check the Internet, then try again.", true); });
 });
+</script>
+<script>
+(function () {
+  if (location.hostname !== 'zarkyxxx.github.io' || navigator.webdriver) return;
+  var hote = '', choix = new URLSearchParams(location.search).get('de');
+  try { hote = new URL(document.referrer).hostname; } catch (e) {}
+  var interne = hote === location.hostname && document.referrer.indexOf('/factory-director') > 0;
+  var de = ['linkedin', 'recherche', 'direct', 'autre'].indexOf(choix) >= 0 ? choix
+    : /linkedin\.|lnkd\.in$/.test(hote) || /LinkedInApp/i.test(navigator.userAgent) ? 'linkedin'
+    : !hote || interne || /^(mail|outlook)\./.test(hote) ? 'direct'
+    : /(^|\.)(google|bing|duckduckgo|qwant|ecosia|yahoo)\./.test(hote) ? 'recherche' : 'autre';
+  var adresse = fetch('../activation.txt').then(function (r) { return r.ok ? r.text() : Promise.reject(); });
+  adresse.catch(function () {});
+  window.compter = function (quoi) {
+    adresse.then(function (url) {
+      url = url.trim();
+      if (url.indexOf('https://') === 0) return fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true, body: new URLSearchParams({ action: 'visite', quoi: quoi, de: de }) });
+    }).catch(function () {});
+  };
+  var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  if (!interne && !(nav && nav.type !== 'navigate')) window.compter('visite');
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    if (/FactoryDirector-Windows\.zip/.test(a.href)) window.compter('windows');
+    else if (/FactoryDirector-Mac\.zip/.test(a.href)) window.compter('mac');
+    else if (a.host === location.host && a.pathname !== location.pathname && a.pathname.indexOf('/factory-director') === 0) a.search = '?de=' + de;
+  });
+})();
 </script>
 </body>
 </html>
