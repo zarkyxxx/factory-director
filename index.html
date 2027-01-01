@@ -138,6 +138,12 @@ section { scroll-margin-top: 20px; }
   line-height: 1.5;
 }
 .ctas { display: flex; flex-wrap: wrap; gap: 12px 14px; }
+.tagline .par { display: block; margin-top: 10px; padding-top: 10px; border-top: 2px dashed var(--ink-2); font-size: 16px; font-weight: 800; color: var(--teal); }
+.facts .gratuit { background: var(--yellow); border-color: var(--ink); color: var(--ink); }
+/* sur téléphone ou tablette, le jeu ne s'installe pas : on propose d'abord de demander la clé */
+.tel { display: none; }
+.tagline .par, .note-tel { text-wrap: balance; }
+.note-tel { font-weight: 700; font-size: 15.5px; line-height: 1.45; }
 /* les deux dernières usines, épinglées à côté du titre (sous la vidéo sur un écran étroit) */
 .news { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .new-plant { position: relative; display: grid; overflow: hidden; color: var(--ink); text-decoration: none; }
@@ -456,6 +462,14 @@ footer { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: 
   .buf small { font-size: 13.5px; }
   .guide > summary small { display: none; }
 }
+@media (max-width: 600px), (hover: none) and (pointer: coarse) {
+  .btn.tel { display: inline-flex; }
+  .note-tel.tel { display: block; }
+  .btn.ordi { display: none; }
+  #voir-video { background: var(--paper); }
+  .copy .section-head { order: -2; }
+  .copy .ask { order: -1; }
+}
 @media (prefers-reduced-motion: reduce) {
   .brand, .shot, .brand-words .tag, .board .reel, .new-plant { transform: none !important; }
   #mac:target { animation: none; }
@@ -475,12 +489,15 @@ footer { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: 
       </div>
     </div>
     <div class="pitch">
-      <p class="tagline sheet">Les palettes s'empilent, les camions attendent, les équipes s'épuisent. Vous dirigez une usine de vélos : trouvez ce qui la limite vraiment, et réglez-le sans tout casser.</p>
+      <p class="tagline sheet">Les palettes s'empilent, les camions attendent, les équipes s'épuisent. Vous dirigez une usine de vélos : trouvez ce qui la limite vraiment, et réglez-le sans tout casser.<span class="par">Imaginé avec un directeur d'usine, 30 ans de métier.</span></p>
       <div class="ctas">
+        <a class="btn tel" href="#demander">Demander une clé gratuite</a>
         <a class="btn" id="voir-video" href="#video"><span class="play" aria-hidden="true"></span>Voir la vidéo</a>
-        <a class="btn btn--paper" href="#tester">Tester / Télécharger</a>
+        <a class="btn btn--paper ordi" href="#tester">Tester / Télécharger</a>
       </div>
+      <p class="note-tel tel">Le jeu se joue sur ordinateur, Windows ou Mac. Vous recevrez la clé par e-mail.</p>
       <ul class="facts" aria-label="En bref">
+        <li class="gratuit">Essai gratuit de 30 jours</li>
         <li>Jeu de gestion</li>
         <li>8 usines</li>
         <li>Windows et Mac</li>
@@ -641,9 +658,9 @@ footer { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: 
 
   <section id="tester" aria-labelledby="tester-titre" class="copy sheet">
     <div class="section-head">
-      <span class="tag">Version privée de test</span>
+      <span class="tag">Essai gratuit de 30 jours</span>
       <h2 id="tester-titre">Tester le jeu</h2>
-      <p>Le jeu s'ouvre avec une clé personnelle, reçue avec le lien de cette page. Pas encore de clé ? <a href="#demander">Demandez-en une</a>.</p>
+      <p>L'essai est gratuit, sur simple demande. Le jeu s'ouvre avec une clé personnelle, reçue par e-mail. Pas encore de clé ? <a href="#demander">Demandez-en une</a>.</p>
     </div>
     <div class="downloads">
       <a class="dl" id="dl-win" href="https://github.com/zarkyxxx/factory-director/releases/latest/download/FactoryDirector-Windows.zip"><b>Télécharger pour Windows</b><small>Windows 10 ou 11 · zip</small></a>
@@ -711,7 +728,7 @@ footer { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: 
   </section>
 
   <footer>
-    <span>Factory Director : Beyond the Bottleneck · version privée de test</span>
+    <span>Factory Director : Beyond the Bottleneck · version de test</span>
     <span>Musique de la vidéo : « Scaling Up » de Ruskerdax (CC0)</span>
     <span>Polices : Lilita One et Nunito (OFL)</span>
     <span>Ce site compte ses visites et ses clics, sans cookie et sans chercher à savoir qui vous êtes</span>
@@ -767,6 +784,8 @@ fetch('version.txt', { cache: 'no-store' }).then(function (r) { return r.ok ? r.
 <script>
 document.getElementById('copy-cmd').addEventListener('click', function () {
   var b = this, code = document.getElementById('mac-cmd');
+  // copier la ligne d'installation vaut un clic Mac (une seule fois par page ouverte)
+  if (window.compter && !b.dataset.compte) { b.dataset.compte = '1'; window.compter('mac'); }
   function selectIt() { var r = document.createRange(); r.selectNodeContents(code); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
   (navigator.clipboard ? navigator.clipboard.writeText(code.textContent) : Promise.reject()).then(function () {
     b.textContent = "Copié !"; setTimeout(function () { b.textContent = "Copier"; }, 1800);
@@ -798,7 +817,7 @@ document.getElementById('ask-form').addEventListener('submit', function (e) {
     if (window.compter) window.compter('demande');
     var ok = document.createElement('div'), t = document.createElement('b'), p = document.createElement('p');
     ok.className = 'ask-thanks'; t.textContent = "Demande envoyée !";
-    p.textContent = "Vous recevrez une réponse à {mail}. Quand la clé arrive, téléchargez le jeu plus haut et collez-la au premier lancement.".replace('{mail}', mail);
+    p.textContent = "Vous recevrez une réponse à {mail}. Quand la clé arrive, ouvrez cette page sur votre ordinateur, téléchargez le jeu et collez la clé au premier lancement.".replace('{mail}', mail);
     var w = document.createElement('p'); w.className = 'ask-spam'; w.textContent = "Pensez à vérifier vos courriers indésirables (spam) : notre réponse y arrive souvent. Elle vient de factorydirectorgame@gmail.com.";
     ok.appendChild(t); ok.appendChild(p); ok.appendChild(w); f.replaceWith(ok);
   }).catch(function () { b.disabled = false; say("Pas de connexion : vérifiez Internet, puis réessayez.", true); });

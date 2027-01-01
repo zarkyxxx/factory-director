@@ -138,6 +138,12 @@ section { scroll-margin-top: 20px; }
   line-height: 1.5;
 }
 .ctas { display: flex; flex-wrap: wrap; gap: 12px 14px; }
+.tagline .par { display: block; margin-top: 10px; padding-top: 10px; border-top: 2px dashed var(--ink-2); font-size: 16px; font-weight: 800; color: var(--teal); }
+.facts .gratuit { background: var(--yellow); border-color: var(--ink); color: var(--ink); }
+/* sur téléphone ou tablette, le jeu ne s'installe pas : on propose d'abord de demander la clé */
+.tel { display: none; }
+.tagline .par, .note-tel { text-wrap: balance; }
+.note-tel { font-weight: 700; font-size: 15.5px; line-height: 1.45; }
 /* les deux dernières usines, épinglées à côté du titre (sous la vidéo sur un écran étroit) */
 .news { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .new-plant { position: relative; display: grid; overflow: hidden; color: var(--ink); text-decoration: none; }
@@ -456,6 +462,14 @@ footer { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: 
   .buf small { font-size: 13.5px; }
   .guide > summary small { display: none; }
 }
+@media (max-width: 600px), (hover: none) and (pointer: coarse) {
+  .btn.tel { display: inline-flex; }
+  .note-tel.tel { display: block; }
+  .btn.ordi { display: none; }
+  #voir-video { background: var(--paper); }
+  .copy .section-head { order: -2; }
+  .copy .ask { order: -1; }
+}
 @media (prefers-reduced-motion: reduce) {
   .brand, .shot, .brand-words .tag, .board .reel, .new-plant { transform: none !important; }
   #mac:target { animation: none; }
@@ -475,12 +489,15 @@ footer { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: 
       </div>
     </div>
     <div class="pitch">
-      <p class="tagline sheet">Pallets pile up, trucks wait, teams wear out. You run a bicycle factory: find what really limits it, and fix it without breaking everything.</p>
+      <p class="tagline sheet">Pallets pile up, trucks wait, teams wear out. You run a bicycle factory: find what really limits it, and fix it without breaking everything.<span class="par">Designed with a factory director with 30 years in the job.</span></p>
       <div class="ctas">
+        <a class="btn tel" href="#demander">Ask for a free key</a>
         <a class="btn" id="voir-video" href="#video"><span class="play" aria-hidden="true"></span>Watch the video</a>
-        <a class="btn btn--paper" href="#tester">Try / Download</a>
+        <a class="btn btn--paper ordi" href="#tester">Try / Download</a>
       </div>
+      <p class="note-tel tel">The game runs on a computer, Windows or Mac. You will get your key by email.</p>
       <ul class="facts" aria-label="At a glance">
+        <li class="gratuit">Free 30-day trial</li>
         <li>Management game</li>
         <li>8 factories</li>
         <li>Windows and Mac</li>
@@ -641,9 +658,9 @@ footer { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: 
 
   <section id="tester" aria-labelledby="tester-titre" class="copy sheet">
     <div class="section-head">
-      <span class="tag">Private test version</span>
+      <span class="tag">Free 30-day trial</span>
       <h2 id="tester-titre">Try the game</h2>
-      <p>The game opens with a personal key, sent along with the link to this page. No key yet? <a href="#demander">Ask for one</a>.</p>
+      <p>The trial is free, just ask. The game opens with a personal key, sent by email. No key yet? <a href="#demander">Ask for one</a>.</p>
     </div>
     <div class="downloads">
       <a class="dl" id="dl-win" href="https://github.com/zarkyxxx/factory-director/releases/latest/download/FactoryDirector-Windows.zip"><b>Download for Windows</b><small>Windows 10 or 11 · zip</small></a>
@@ -711,7 +728,7 @@ footer { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: 
   </section>
 
   <footer>
-    <span>Factory Director: Beyond the Bottleneck · private test version</span>
+    <span>Factory Director: Beyond the Bottleneck · test version</span>
     <span>Video music: “Scaling Up” by Ruskerdax (CC0)</span>
     <span>Fonts: Lilita One and Nunito (OFL)</span>
     <span>This site counts its visits and clicks, without cookies and without trying to find out who you are</span>
@@ -767,6 +784,8 @@ fetch('../version.txt', { cache: 'no-store' }).then(function (r) { return r.ok ?
 <script>
 document.getElementById('copy-cmd').addEventListener('click', function () {
   var b = this, code = document.getElementById('mac-cmd');
+  // copier la ligne d'installation vaut un clic Mac (une seule fois par page ouverte)
+  if (window.compter && !b.dataset.compte) { b.dataset.compte = '1'; window.compter('mac'); }
   function selectIt() { var r = document.createRange(); r.selectNodeContents(code); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
   (navigator.clipboard ? navigator.clipboard.writeText(code.textContent) : Promise.reject()).then(function () {
     b.textContent = "Copied!"; setTimeout(function () { b.textContent = "Copy"; }, 1800);
@@ -798,7 +817,7 @@ document.getElementById('ask-form').addEventListener('submit', function (e) {
     if (window.compter) window.compter('demande');
     var ok = document.createElement('div'), t = document.createElement('b'), p = document.createElement('p');
     ok.className = 'ask-thanks'; t.textContent = "Request sent!";
-    p.textContent = "You will get an answer at {mail}. When the key arrives, download the game above and paste it on first launch.".replace('{mail}', mail);
+    p.textContent = "You will get an answer at {mail}. When the key arrives, open this page on your computer, download the game and paste the key on first launch.".replace('{mail}', mail);
     var w = document.createElement('p'); w.className = 'ask-spam'; w.textContent = "Please check your spam (junk) folder: our reply often lands there. It comes from factorydirectorgame@gmail.com.";
     ok.appendChild(t); ok.appendChild(p); ok.appendChild(w); f.replaceWith(ok);
   }).catch(function () { b.disabled = false; say("No connection: check the Internet, then try again.", true); });

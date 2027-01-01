@@ -138,6 +138,12 @@ section { scroll-margin-top: 20px; }
   line-height: 1.5;
 }
 .ctas { display: flex; flex-wrap: wrap; gap: 12px 14px; }
+.tagline .par { display: block; margin-top: 10px; padding-top: 10px; border-top: 2px dashed var(--ink-2); font-size: 16px; font-weight: 800; color: var(--teal); }
+.facts .gratuit { background: var(--yellow); border-color: var(--ink); color: var(--ink); }
+/* sur téléphone ou tablette, le jeu ne s'installe pas : on propose d'abord de demander la clé */
+.tel { display: none; }
+.tagline .par, .note-tel { text-wrap: balance; }
+.note-tel { font-weight: 700; font-size: 15.5px; line-height: 1.45; }
 /* les deux dernières usines, épinglées à côté du titre (sous la vidéo sur un écran étroit) */
 .news { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .new-plant { position: relative; display: grid; overflow: hidden; color: var(--ink); text-decoration: none; }
@@ -456,6 +462,14 @@ footer { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: 
   .buf small { font-size: 13.5px; }
   .guide > summary small { display: none; }
 }
+@media (max-width: 600px), (hover: none) and (pointer: coarse) {
+  .btn.tel { display: inline-flex; }
+  .note-tel.tel { display: block; }
+  .btn.ordi { display: none; }
+  #voir-video { background: var(--paper); }
+  .copy .section-head { order: -2; }
+  .copy .ask { order: -1; }
+}
 @media (prefers-reduced-motion: reduce) {
   .brand, .shot, .brand-words .tag, .board .reel, .new-plant { transform: none !important; }
   #mac:target { animation: none; }
@@ -475,12 +489,15 @@ footer { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: 
       </div>
     </div>
     <div class="pitch">
-      <p class="tagline sheet">Paletten stapeln sich, Lkw warten, Teams sind erschöpft. Sie leiten ein Fahrradwerk: Finden Sie heraus, was es wirklich begrenzt, und beheben Sie es, ohne alles kaputtzumachen.</p>
+      <p class="tagline sheet">Paletten stapeln sich, Lkw warten, Teams sind erschöpft. Sie leiten ein Fahrradwerk: Finden Sie heraus, was es wirklich begrenzt, und beheben Sie es, ohne alles kaputtzumachen.<span class="par">Entwickelt mit einem Werksleiter mit 30 Jahren Berufserfahrung.</span></p>
       <div class="ctas">
+        <a class="btn tel" href="#demander">Kostenlosen Schlüssel anfragen</a>
         <a class="btn" id="voir-video" href="#video"><span class="play" aria-hidden="true"></span>Video ansehen</a>
-        <a class="btn btn--paper" href="#tester">Testen / Herunterladen</a>
+        <a class="btn btn--paper ordi" href="#tester">Testen / Herunterladen</a>
       </div>
+      <p class="note-tel tel">Das Spiel läuft auf dem Computer, Windows oder Mac. Den Schlüssel erhalten Sie per <span style="white-space:nowrap">E-Mail</span>.</p>
       <ul class="facts" aria-label="Auf einen Blick">
+        <li class="gratuit">30 Tage kostenlos testen</li>
         <li>Managementspiel</li>
         <li>8 Werke</li>
         <li>Windows und Mac</li>
@@ -641,9 +658,9 @@ footer { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: 
 
   <section id="tester" aria-labelledby="tester-titre" class="copy sheet">
     <div class="section-head">
-      <span class="tag">Private Testversion</span>
+      <span class="tag">30 Tage kostenlos testen</span>
       <h2 id="tester-titre">Das Spiel testen</h2>
-      <p>Das Spiel öffnet sich mit einem persönlichen Schlüssel, den Sie zusammen mit dem Link zu dieser Seite erhalten. Noch keinen Schlüssel? <a href="#demander">Fragen Sie einen an</a>.</p>
+      <p>Der Test ist kostenlos, eine kurze Anfrage genügt. Das Spiel öffnet sich mit einem persönlichen Schlüssel, den Sie per E-Mail erhalten. Noch keinen Schlüssel? <a href="#demander">Fragen Sie einen an</a>.</p>
     </div>
     <div class="downloads">
       <a class="dl" id="dl-win" href="https://github.com/zarkyxxx/factory-director/releases/latest/download/FactoryDirector-Windows.zip"><b>Für Windows herunterladen</b><small>Windows 10 oder 11 · ZIP</small></a>
@@ -711,7 +728,7 @@ footer { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: 
   </section>
 
   <footer>
-    <span>Factory Director: Beyond the Bottleneck · private Testversion</span>
+    <span>Factory Director: Beyond the Bottleneck · Testversion</span>
     <span>Musik im Video: „Scaling Up“ von Ruskerdax (CC0)</span>
     <span>Schriften: Lilita One und Nunito (OFL)</span>
     <span>Diese Seite zählt Besuche und Klicks, ohne Cookies und ohne herausfinden zu wollen, wer Sie sind</span>
@@ -767,6 +784,8 @@ fetch('../version.txt', { cache: 'no-store' }).then(function (r) { return r.ok ?
 <script>
 document.getElementById('copy-cmd').addEventListener('click', function () {
   var b = this, code = document.getElementById('mac-cmd');
+  // copier la ligne d'installation vaut un clic Mac (une seule fois par page ouverte)
+  if (window.compter && !b.dataset.compte) { b.dataset.compte = '1'; window.compter('mac'); }
   function selectIt() { var r = document.createRange(); r.selectNodeContents(code); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
   (navigator.clipboard ? navigator.clipboard.writeText(code.textContent) : Promise.reject()).then(function () {
     b.textContent = "Kopiert!"; setTimeout(function () { b.textContent = "Kopieren"; }, 1800);
@@ -798,7 +817,7 @@ document.getElementById('ask-form').addEventListener('submit', function (e) {
     if (window.compter) window.compter('demande');
     var ok = document.createElement('div'), t = document.createElement('b'), p = document.createElement('p');
     ok.className = 'ask-thanks'; t.textContent = "Anfrage gesendet!";
-    p.textContent = "Sie erhalten eine Antwort an {mail}. Wenn der Schlüssel da ist, laden Sie das Spiel oben herunter und fügen Sie ihn beim ersten Start ein.".replace('{mail}', mail);
+    p.textContent = "Sie erhalten eine Antwort an {mail}. Wenn der Schlüssel da ist, öffnen Sie diese Seite auf Ihrem Computer, laden Sie das Spiel herunter und fügen Sie den Schlüssel beim ersten Start ein.".replace('{mail}', mail);
     var w = document.createElement('p'); w.className = 'ask-spam'; w.textContent = "Bitte prüfen Sie auch Ihren Spam-Ordner: Unsere Antwort landet oft dort. Sie kommt von factorydirectorgame@gmail.com.";
     ok.appendChild(t); ok.appendChild(p); ok.appendChild(w); f.replaceWith(ok);
   }).catch(function () { b.disabled = false; say("Keine Verbindung: Prüfen Sie das Internet und versuchen Sie es erneut.", true); });
